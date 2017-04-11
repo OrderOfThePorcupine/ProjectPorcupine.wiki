@@ -20,6 +20,8 @@ Project Porcupine was created to serve two purposes:
 * [Design Document](Design-Doc)
 * [Roadmap](Roadmap)  
     * [Milestone 0.1](Milestone-0.1)
+    * [Milestone 0.2](Milestone-0.2)
+    * [Milestone 0.3](Milestone-0.3)
 * [Systems](Systems)  
 * [Gameplay](Gameplay)  
 * [Frequently Asked Questions](FAQ)
