@@ -2,21 +2,21 @@ I love working with UI, but GitHub Desktop falls short on features, and forces y
 
 Luckily VS2015 Team Explorer can do most of the things that Git Shell allows you to do, despite its minimalist appearance.
 
-If you had previously tried to sync your fork using GitHub project page by making a Pull Request by reversing the base (for which you need a clean fork in the first place which is not ahead on commits) you will be left one commit ahead of upstream `TeamPorcupine/master` showing this merge. Which adds extra clutter.
+If you had previously tried to sync your fork using GitHub project page by making a Pull Request by reversing the base (for which you need a clean fork in the first place which is not ahead on commits) you will be left one commit ahead of upstream `OrderOfThePorcupine/master` showing this merge. Which adds extra clutter.
 
 You would need Git Shell to clean this up, but using Team Explorer from hence forth will spare you from returning to this state again. **At this stage make sure you've branched out your work and master branch can be safely reset.**
 
 Select master branch. Clean your fork by resetting to unchanged state and push it. (http://stackoverflow.com/questions/9646167/clean-up-a-fork-and-restart-it-from-the-upstream)
 
-    git fetch TeamPorcupine master
+    git fetch OrderOfThePorcupine master
     git checkout master
-    git reset --hard TeamPorcupine/master
+    git reset --hard OrderOfThePorcupine/master
     git push origin master --force
 
 Now to update fork cleanly using Team Explorer:
 
-* In local TeamPorcupine folder switch(checkout) master branch, tracking `TeamPorcupine/master`, and select `pull`
-* Now switch to local master, tracking `origin/master`, and make a remote merge from `TeamPorcupine/master`.
+* In local OrderOfThePorcupine folder switch(checkout) master branch, tracking `OrderOfThePorcupine/master`, and select `pull`
+* Now switch to local master, tracking `origin/master`, and make a remote merge from `OrderOfThePorcupine/master`.
 
 ![](http://i.imgur.com/98bQi5s.png)
 
@@ -24,6 +24,6 @@ Now to update fork cleanly using Team Explorer:
 
 ![](http://i.imgur.com/uk3h7Sw.png)
 
-Your GitHub fork page should say: `This branch is even with TeamPorcupine:master.`
+Your GitHub fork page should say: `This branch is even with `OrderOfThePorcupine:master`.
 
 Team Explorer also makes it easy to create and rebase your branches. And has a history feature.
