@@ -1,5 +1,4 @@
 _Note:_ This wiki is going to undergo a massive overhaul to include all the features recently added.  This will possibly take countless weeks.
-The current maintained version is controlled by the "Order of the Porcupine" [at](https://github.com/OrderOfThePorcupine/ProjectPorcupine/tree/master)
 ***
 
 > _"I'd rather do something slightly wrong now than debate for weeks over the perfect choice."_ -Quill18  
