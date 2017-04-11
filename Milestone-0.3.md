@@ -3,4 +3,4 @@ Please see the [planning issue](#32) for details.
 
 The [Kanban board for v0.3 is available here](https://github.com/OrderOfThePorcupine/ProjectPorcupine/projects/1).
 
-The milestone is on the [Issue tracker](https://github.com/OrderOfThePorcupine/ProjectPorcupine/milestone/2).
+The milestone is on the [Issue tracker](https://github.com/OrderOfThePorcupine/ProjectPorcupine/milestone/1).
