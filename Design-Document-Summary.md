@@ -7,6 +7,12 @@ For an in-depth description of the Approved Features go here: [Design Document](
 * Rebindable Hotkeys - [#13](https://github.com/TeamPorcupine/ProjectPorcupine/issues/13)
 * Auto-Replace of some objects when placing a different object - [#23](https://github.com/TeamPorcupine/ProjectPorcupine/pull/23)
 * Allow ships to dock [#1063](https://github.com/TeamPorcupine/ProjectPorcupine/issues/1063)
+* The base game as a mod
+* UI to be code based
+* LUA and C# to be supported in all instances (though it is generally acceptable if some things only work in LUA or C# due to them having different language specifications).
+* Cache Flags
+* Rimworld/Prison Architect styled art position (0 < θ < ~15) with a laboratory style aesthetic with a realistic focus.
+* The game being a balance of realism and arcade.
 
 # Not Approved
 
