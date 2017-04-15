@@ -38,6 +38,7 @@ Apply game speed presets | 1, 2 ,3
 Increase and decrease game speed | +, -
 Pause game | Spacebar; Pause |
 Developer mode | F12
+Open/Close Dev Console | Ctrl + ~
 
 
 
