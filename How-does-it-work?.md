@@ -3,6 +3,21 @@
 This will detail the 'thinking' for each system and how it operates with reference to either wikipedia or similar articles (for simplicity).  This won't cover the modding 'hooks' or how to mod, that'll be in a seperate [section](https://github.com/TeamPorcupine/ProjectPorcupine/wiki/How-do-I-mod-Project-Porcupine%3F).  Once offline documentation comes online (most likely through sandcastle), that'll also act as a way to find specific details of functions/variables/properties.
 
 ## Major Systems
+### Code Based UI
+The code based UI system is currently used for the SettingsMenu and PerformanceHUD (and will be pushed outwards to the other UI systems over time).  This system supports both LUA and C# (though LUA is done through params support), and wraps everything up in a class to support modularisation (though exception in the case of LUA since its just function support).  There is a base class called `BaseUIElement` (which is abstract since it should only be used as a base point for all implementations), essentially it holds a bunch of helper functions like `CreateSlider(...)`, `CreateText(...)`, `GetFluidHorizontalBaseElement`, `GetHorizontalBaseElement`.
+
+Essentially the functions can be split up into a few sections (which I'll detail):
+- abstract required functions; `InitializeElement()` and `GetName()` are both required functions (with all implementations also having extra other required functions).  In all current instances `GetName()` is implemented through the initial subclass (like `BaseSettingsElement` and `BasePeformanceHUDElement`), to simplify the amount of clutter there is.
+- initial layout elements; These really should be the first object spawned, and act as the basis for your code, the fluid ones will layout children horizontally/vertically and the width/height of each child will depend on how many there are (i.e. if you have a width of 200 and two children each child will be 100 long).  The 'non-fluid' ones use grid layout groups and some more complex logic (which is all abstracted away making your life easy as a modder/coder) to position each child to be x width and y height.
+- allocation commands; Currently just one, though I do have plans for more types of allocation.  Essentially you allocate yourself a certain size, this size becomes a preferred and a minimum size also will exist (which the computer generates), the system will try to allocate you that space but in some cases (which are often due to insanely small computer screens or other cases) it won't be possible.  There are defaults for allocation depending on circumstance (i.e. for SettingsMenu its 220x60; WxH), so try to follow these though obviously if you can take up less space go for it.  I.e. in SettingsMenu all toggles are instead 220x30 (WxH) since they don't require the extra space.
+- create presets; A ton of functions exist for creation of preset options like `CreateText()`, `CreateEmptyDropdown()` and so on.
+
+Since the job of this is to make every implementation clear and outlined it is recommended for you to use these functions to create and handle your UI.  Though you aren't limited to using it and it was built to be flexible, anyone can add any component to any gameobject as per unity usual rules.  However, the hardest thing with this UI system is setting it up for an implementation (so basically its a little bit of a pain to setup but for modders and for anyone to create any elements in that implementation its super easy).  
+
+The system is built to avoid using any pixel data or coordinates, you should never (and currently never) have to do stuff like `PlaceObjectAt(x, y)`.  Never!  And it should stay that way it makes everyones life easier, especially ours for scaling.  So use layout groups and cleverly build the framework that each element sits in, its not easy to setup and will require fiddling with.  For example I've recently just released a big bugfixing patch that fixes all of the issues that I could find with the UI layout for SettingsMenu (performanceHUD was easier but also simpler and more limited in control), but this is fine in the grand scheme of things since it makes 'their' job easier (modders) and forces us to have good UI layouts rather than 'crappy' throw together ones.  Have a look at SettingsMenu/PerformanceHUD to see some good standards and tricks/helpers to get nice layouts.
+
+`InitializeElement()` is a function that is abstract (a.k.a. you have to implement it) and should return a gameobject representing 'your' UI element.  This will be called a varied amount of times and should handle the creation of all gameobjects (later on pooling may be brought in).
+
 ### Furniture
 
 #### Furniture animation
@@ -29,10 +44,29 @@ If the state is already "idle", the animation isn't interrupted, so this can be 
 
 ***
 ### Atmosphere
+Atmosphere corresponds to a room's 'atmosphere', which is essentially a mix between the amount of gas there is (and the mixture of gases) and the thermal energy of the gas resulting in a temperature.  A few formulas were used to model this with moderate accuracy and flexibility.  Essentially the 'k' variable in this instance is the enclosing furniture's thermal diffusivity a value between 0 and 1 represents how easily the thermal energy diffuses through (note: it can obviously be greater than 1 but in reality that could have situations where it results in removing more thermal energy then the room has which is problematic so should stay within the 0 to 1 range).  
+
+Below I'll place a few formulas.  Where ΣG is total gas, T is temperature, and Et is Thermal Energy.
+
+![T=Et/ΣG](https://cloud.githubusercontent.com/assets/22880786/25068876/314fc108-22b4-11e7-8935-62817c967ff0.png)
+
+The base formula everything else is derived from this.
+
+![ΔT=Δ(Et/ΣG)](https://cloud.githubusercontent.com/assets/22880786/25068889/8421d9f2-22b4-11e7-95f1-e2c6b356833f.png)
+
+Just a simple logic law, the delta (or change in) of Temperature will equal the change in of its parts.  Delta of anything thing is equal to its final value - its initial value or in terms of T; ![ΔT=T(final) - T(initial)](https://cloud.githubusercontent.com/assets/22880786/25068931/8e1c9b9e-22b5-11e7-90d8-6db0caad0918.png).  Then from this by doing basic algebra we can get the next important formula with Et as the subject.  Then by expanding the delta and adding Et(initial) on both sides (or moving it to the other side), we therefore get this:
+
+![Et(final)=Et(initial) + ΔT*ΔΣG](https://cloud.githubusercontent.com/assets/22880786/25068917/2748acc8-22b5-11e7-8e69-0f9a0ec5c445.png)
+
+This is very important for all changes in atmosphere since if you add x gas then the amount that you added will be the delta, and we can use that along with the temperature of that gas to calculate the delta temperature and therefore the delta E.  I.e. in coding terms we can say that `Thermal Energy += deltaGas * deltaTemperature`, which is simple yah.
+
+Atmosphere is mainly used for diffusion of gases and thermal energy (and therefore also temperature).  They essentially just act as a bunch of helper functions to manage gas and temperature (thermal energy is only used since it simplifies equations and math).
 
 #### Gases
 
+
 #### Temperature
+
 
 #### Pressure
 
