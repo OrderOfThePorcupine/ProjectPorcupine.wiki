@@ -27,17 +27,18 @@ When submitting a PR changing art, please follow these guidelines below. These m
 These are aimed at sprite changes, but a similar guideline - within common sense - applies to sound and other art.
 
 1) Replace **one sprite per PR**. This allows a decision on a case-to-case basis
+    1) Unless you are replacing placeholder/programmer art or in certain circumstances.
 
 2) Until further notice, **all sprites are liable to be replaced**.  
-2a) When replacing a sprite that is not an obvious placeholder, **give some indication why your sprite is better** than what's in place. Art is subjective so it's worth making your case to convince unbelievers.  
-2b) Sprites are not likely to be replaced unless they are ...  
-... placeholders  
-... outdated in function  
-... jarringly inconsistent with other sprites
+    1) When replacing a sprite that is not an obvious placeholder, **give some indication why your sprite is better** than what's in place. Art is subjective so it's worth making your case to convince unbelievers.  
+    2) Sprites are not likely to be replaced unless they are;  
+        1) Placeholders (programmer art)
+        2) Outdated in function  
+        3) Jarringly inconsistent with other sprites
 
-4) **Include screenshots** of how the art looks in-game. It can be hard to judge how something looks from the spritesheet only.
+3) **Include screenshots** of how the art looks in-game. It can be hard to judge how something looks from the spritesheet only.
 
-5) **The community is king**. If there is a community consensus that the sprite you made is better, then it'll be merged even if the old sprite wasn't obsolete. **So show your artwork!**  
+4) **The community is king**. If there is a community consensus that the sprite you made is better, then it'll be merged even if the old sprite wasn't obsolete. **So show your artwork!**  
 5a) As a common courtesy, if they are still around, it's good to discuss with the author of the old sprite.
 
 ## Pixels Per Unit
