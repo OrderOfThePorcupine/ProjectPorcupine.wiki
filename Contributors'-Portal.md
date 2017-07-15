@@ -6,6 +6,7 @@
 * [Art](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Art)
 * [Contributing Guidelines](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Contributing-Guidelines)
 * [Feature Hit List](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Feature-Hit-List)
+* [Performance Improvements](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Performance-Improvements)
 
 ## Guides and Helpful Pages
 ### Git
@@ -13,7 +14,6 @@
 * [Git Workflow Tips and Tricks](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Git-workflow-tips-and-tricks)
 * [Testing PRs](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/How-to-Test-a-Pull-Request)
 * [VS 2016 Team Explorer](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Keeping-your-Fork-clean-with-VS2015-Team-Explorer)
-* [Coding](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/Project-Porcupine-C%23-Guide)
 
 ### Tools
 * [UnityDebugger](https://github.com/OrderOfThePorcupine/ProjectPorcupine/wiki/UnityDebugger)
