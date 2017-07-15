@@ -17,7 +17,7 @@ Use this page for FAQ and problems with using Git and ways how to fix them for o
 [ohshitgit.com](http://ohshitgit.com/)
 
 ***
-#Git with GUI
+# Git with GUI
 Many of you would like to skip the command line in order to help with the project.
 
 Here is the solution: __[Source Tree](https://www.sourcetreeapp.com)__. It's a simple way to view the project's progress, and it's available for Mac and Windows.
@@ -68,21 +68,17 @@ For any further questions on Travis and CI Builds, ask **@bjubes** on the discor
 
 Many people have been having this issue, so hopefully this section can solve your problems.
 
-###Prevention
+### Prevention
 The best way to avoid adding extra files to your pull request is to never add them to your commits. Before you create a commit, check what is going to be added by looking at what is checked off in your GUI.
-
 
 ![GUI Staging Area](http://i.imgur.com/CZUQ7rH.png)
 
-
 Uncheck files that you do not want to include before you commit, and they will never end up in your PR.
 
-###Removing Files 
+### Removing Files 
 _Warning! This is an advanced git feature, so it may be easier to start over again in a new PR for smaller changes_.
 
 If your PR has additional files already, you must locate the commit where the files were added  and **rebase** your PR to remove them. Rebase is potentially destructive, so use care to follow this tutorial exactly. If you are unsure of how to rebase to fix your specific issue, don't hesitate to ask @bjubes in your PR. There is additionally documentation on the [git rebase command](http://git-scm.com/docs/git-rebase) and a section in the official [git book](http://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) on rewriting history for further guidance.
-
-
  
 1. Rebase is easiest to do in the command line, so lets open it.
    * On Windows open git bash by typing "git bash" into search or by right clicking inside the root of Project Porcupine and finding the git bash option in the context menu.
@@ -115,6 +111,6 @@ If your PR has additional files already, you must locate the commit where the fi
 
 10.keep removing, continuing, and saving the new commit until the rebase is done. Then go back to step 7.
 
-###I have a mess on my hands!
+### I have a mess on my hands!
 
 ![Pretty flowchart for resolving a git mess, from http://ndpsoftware.com/git-cheatsheet.html](http://justinhileman.info/article/git-pretty/git-pretty.png)
