@@ -1,5 +1,5 @@
 ## Introduction
-Vectors and Position/Rotational maths can be costly and especially since you are interacting with the Unity API it can lead to hidden performance issues.  This is just a bunch of general tips to help improve performance of your scripts.
+Vectors and Position/Rotational maths can be costly and especially since you are interacting with the Unity API it can lead to hidden performance issues.  This is just a bunch of general tips to help improve performance of your scripts.  This is gathered from a variety of sources, from official docs to official talks to my own testing and analysation.
 
 ## Don't use `transform.position`
 `gameobject.position` is expensive, since it actually performs a few safety checks which well in most cases (rather in all cases) you don't need, in this case if you are going to change a position a lot then it is better to cache that position (since it's a class it is passed by reference), which avoids all those checks!
