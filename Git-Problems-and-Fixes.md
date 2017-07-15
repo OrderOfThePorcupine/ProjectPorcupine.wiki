@@ -26,6 +26,9 @@ Here is the solution: __[Source Tree](https://www.sourcetreeapp.com)__. It's a s
 You'll have to fetch the master from TeamPorcupine (master) and then merge with your local master before you merge your "feature" branch every time you want to push. (I recommend fetch and merge and not straight up pull because if it happens that you are on the wrong branch you wouldn't lose anything).
 ###!!Tutorial Coming
 ***
+# Dlls (or any file) isn't being added to my commits or they are being removed by themselves!
+This can be because of a few reasons; the first being that we do have a pretty restrictive `.gitignore` but even so there can be a few tricky situations that take ages to figure out why a certain thing is occurring.  If this is occurring and you have checked the gitignore under the ProjectPorcupine folder and it's all okay, then type `git check-ignore -v <path to file in question>` and then you will receive a nice little log of where the pesky extra gitignore file is located.  For example an issue that occurred for one of the contributors was he had Visual Studio 2017 installed and was using that and that version decided to go and create a 'global' gitignore file which had a setting which ignored all Dlls, so when he entered that command he got something like `C:\\Users\\New\\Documents\\gitignore_global.txt":22:*.dll      Assets/Plugins/UnityDebugger.dll`, this clued him into where it was and sure enough in that folder there was that file which was creating a global occurrence, a quick delete of that file fixed the issue.
+
 # Troubles with Travis
 Now that we have integrated with Travis, there will be times when your Pull Request will fail to build in travis, and will be shamefully marked with a red X for all to see. If your PR failed to build in travis one of the following happened:
 * Your Pull Request has a compilation error
