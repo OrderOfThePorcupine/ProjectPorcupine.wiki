@@ -15,12 +15,16 @@ StyleCop appears to be included in Visual Studio 2015 Express by default. But in
 3. In the search box in the upper right type **StyleCop**.
 4. Select **Visual StyleCop** and click **Download**.
 
-### MonoDevelop
+### MonoDevelop/Vs for mac
 
 1. In the menu bar click **Tools** (or **MonoDevelop-Unity** on MacOS) and then **Add-in Manager**.
 2. Click **Gallery**.
 3. In the search box in the upper right type **StyleCop**.
 4. Should be one hit, select it and click **Install**.
+
+### Elsewhere
+
+You can use this script to command line run [it](https://github.com/nelsonsar/StyleCop.Baboon).
 
 ## To Run
 
