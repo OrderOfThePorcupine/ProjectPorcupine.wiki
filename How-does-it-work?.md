@@ -74,6 +74,47 @@ Atmosphere is mainly used for diffusion of gases and thermal energy (and therefo
 ## World Generation
 
 ### World Generation
+The world currently gets generated when `SceneController.LoadWorldFromFileName` is `null`. In turn it tasks the `SceneController` to create a new world. This method has an optional parameter `generatorFile`. This passes an XML sheet where settings for the to generate world are. 
+```
+    <?xml version="1.0" encoding="utf-8" ?>
+    <WorldGenerator>
+        <Asteroid>
+            <AsteroidSize>10</AsteroidSize>
+            <AsteroidDensity>.5</AsteroidDensity>
+            <ResourceChance>0.15</ResourceChance>
+            <Resources>
+                <Resource type="raw_iron" source="iron_ore" min="5" max="15" weightedChance="30" />
+                <Resource type="raw_copper" source="copper_ore" min="5" max="15" weightedChance="20" />
+                <Resource type="ice" source="ice_source" min="5" max="10" weightedChance="15" />
+                <Resource type="raw_uranium" source="uranium_ore" min="5" max="15" weightedChance="35" />
+            </Resources>
+        </Asteroid>
+        <StartArea file="DefaultStartArea.sav" />
+        <Wallet>
+           <Currency name="Quill Corp Bucks" startingBalance="150" />
+           <Currency name="Inter-Galactic Credits" startingBalance="0" />
+        </Wallet>
+    </WorldGenerator>
+```
+Along with some basic settings is a line for `<StartArea>`. This passes a savefile (`.sav`) which has the spaceship you see when you start the game.
+
+After the XML file is read it cascades through until `WordGenerator.ReadXML()`. There, among other things, it calls ReadJson in World.cs. There it does the following things:
+
+- World setup
+- Create rooms
+- Populate tiles
+- Assigns inventory
+- Places furniture
+- Places utilities
+- Sets room behavior
+- Creates characters
+- Sets the skybox
+- Sets wallet amounts
+- Restores time
+- Restores scheduled jobs
+- Calculates pathfinder tiles and edges
+
+As you can see this method is also used for loading savegames. Therefore tasks like recreate character are on the list. This gives us the chance to start a world in a advanced state. 
 
 ### Asteroid Generation
 ***
